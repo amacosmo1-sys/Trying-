@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEAKS 18+ 🔞 - Live Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            color: #111b21;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .phone {
+            width: 100%;
+            max-width: 400px;
+            height: 95vh;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+        }
+
+        /* WhatsApp Rectangle Header */
+        .header {
+            background: #008069;
+            padding: 15px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            height: 60px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .back-btn {
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .group-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .group-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid white;
+            background: #ff6b6b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .group-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .group-name h3 {
+            font-size: 17px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .group-name p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Messages Area */
+        .messages {
+            flex: 1;
+            padding: 15px 12px;
+            overflow-y: auto;
+            background: #efeae2 url('https://web.whatsapp.com/img/bg-chat-tile-light_9f39b5e.png');
+            background-size: contain;
+        }
+
+        /* Date */
+        .date {
+            text-align: center;
+            color: #667781;
+            font-size: 12.5px;
+            margin: 12px 0;
+            background: #e1f5fe;
+            padding: 4px 12px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid #b3e5fc;
+        }
+
+        /* Message Bubbles */
+        .msg {
+            display: flex;
+            margin-bottom: 6px;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .msg.in {
+            justify-content: flex-start;
+        }
+
+        .msg.out {
+            justify-content: flex-end;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 8px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .msg.out .avatar {
+            display: none;
+        }
+
+        .bubble {
+            max-width: 78%;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.3;
+            word-wrap: break-word;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .msg.in .bubble {
+            background: white;
+            border-top-left-radius: 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .msg.out .bubble {
+            background: #d9fdd3;
+            border-top-right-radius: 0;
+            border: 1px solid #c5e8b7;
+        }
+
+        .sender {
+            color: #008069;
+            font-weight: 600;
+            font-size: 12.5px;
+            margin-bottom: 2px;
+        }
+
+        .time {
+            font-size: 10.5px;
+            color: #667781;
+            text-align: right;
+            margin-top: 2px;
+            opacity: 0.7;
+        }
+
+        /* Media - PHOTO STYLE (CLEAN) */
+        .media {
+            margin-top: 5px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .photo-img {
+            width: 100%;
+            max-width: 250px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* STICKER STYLE */
+        .sticker-container {
+            text-align: center;
+            padding: 2px;
+        }
+
+        .sticker-img {
+            max-width: 110px;
+            max-height: 110px;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Typing Indicator AT BOTTOM */
+        .typing-container {
+            padding: 0 12px 5px;
+            background: #efeae2;
+        }
+
+        .typing {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: white;
+            border-radius: 12px;
+            width: fit-content;
+            border: 1px solid #e0e0e0;
+            display: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 5px;
+            height: 5px;
+            background: #008069;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .typing-text {
+            font-size: 12.5px;
+            color: #667781;
+            font-style: italic;
+        }
+
+        /* JOIN BUTTON AREA (REPLACES INPUT) */
+        .join-area {
+            background: #f0f2f5;
+            padding: 20px 16px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .join-btn {
+            background: #008069;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,128,105,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .join-btn:hover {
+            background: #00a884;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,128,105,0.4);
+        }
+
+        .join-btn:active {
+            transform: translateY(0);
+        }
+
+        .join-btn.joined {
+            background: #00a884;
+            cursor: default;
+        }
+
+        .join-btn.joined:hover {
+            transform: none;
+            box-shadow: 0 4px 12px rgba(0,128,105,0.3);
+        }
+
+        /* Joined message */
+        .joined-message {
+            text-align: center;
+            color: #008069;
+            font-size: 14px;
+            padding: 10px;
+            font-weight: 500;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b0b0b0;
+            border-radius: 3px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="phone">
+        <!-- WhatsApp Rectangle Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="back-btn"><i class="fas fa-arrow-left"></i></div>
+                <div class="group-info">
+                    <div class="group-pic">
+                        <img src="profile.jpg" alt="Group">
+                    </div>
+                    <div class="group-name">
+                        <h3>LEAKS 18+ 🔞</h3>
+                        <p>931 members • 84 online</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-video"></i>
+                <i class="fas fa-search"></i>
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages" id="messages">
+            <div class="date">TODAY</div>
+            <!-- Messages will appear here -->
+        </div>
+
+        <!-- Typing Indicator at Bottom -->
+        <div class="typing-container" id="typingContainer">
+            <div class="typing" id="typing">
+                <div class="dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="typing-text" id="typingText">User is typing...</div>
+            </div>
+        </div>
+
+        <!-- JOIN BUTTON AREA (replaces input) -->
+        <div class="join-area">
+            <button class="join-btn" id="joinBtn">
+                <i class="fas fa-user-plus"></i> JOIN GROUP
+            </button>
+            <div class="joined-message" id="joinedMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // ================= CONFIG =================
+        const GROUP_NAME = "LEAKS 18+ 🔞";
+        const MEMBER_COUNT = "931 members • 84 online";
+        
+        const CUSTOM_TEXTS = [
+            "New leak just dropped! 👀",
+            "Send link pls",
+            "DM me the video",
+            "That's fire! 🔥",
+            "Anyone got the full version?",
+            "Link dead already",
+            "Screen record it quick",
+            "Post in the group",
+            "Check Telegram channel",
+            "I have it, DM me",
+            "Share before it's gone",
+            "Another one! ⚡",
+            "Quick before deleted",
+            "Who recorded?",
+            "Upload to drive",
+            "Send fast!",
+            "It's gone smh",
+            "Reup pls",
+            "Got more leaks?",
+            "Keep them coming"
+        ];
+
+        // ALL 10 PROFILES
+        const FRIENDS = [
+            { name: "Ghost", pic: "monkey1.jpg" },
+            { name: "Shadow", pic: "monkey2.jpg" },
+            { name: "Rider", pic: "monkey3.jpg" },
+            { name: "Viper", pic: "monkey4.jpg" },
+            { name: "Phantom", pic: "monkey5.jpg" },
+            { name: "Wolf", pic: "monkey6.jpg" },
+            { name: "Night", pic: "monkey7.jpg" },
+            { name: "Stealth", pic: "monkey8.jpg" },
+            { name: "Zero", pic: "monkey9.jpg" },
+            { name: "Blaze", pic: "monkey10.jpg" }
+        ];
+
+        // STICKERS
+        const STICKERS = [
+            "sticker1.webp",
+            "sticker2.webp", 
+            "sticker3.webp",
+            "sticker4.webp",
+            "sticker5.webp"
+        ];
+
+        // PICTURES 1-5
+        const PICTURES = [
+            "picture1.jpg",  // WILL BE SENT FIRST
+            "picture2.jpg",
+            "picture3.jpg",
+            "picture4.jpg",
+            "picture5.jpg"
+        ];
+        
+        // ================= CODE =================
+        const messagesDiv = document.getElementById('messages');
+        const typingDiv = document.getElementById('typing');
+        const typingText = document.getElementById('typingText');
+        const joinBtn = document.getElementById('joinBtn');
+        const joinedMessage = document.getElementById('joinedMessage');
+
+        let messageCount = 0;
+        let isPaused = false;
+        let autoMessageInterval;
+        let hasSentFirstPicture = false;
+        let userHasJoined = false;
+
+        // Get time
+        function getTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Show typing
+        function showTyping(friend) {
+            typingDiv.style.display = 'flex';
+            typingText.textContent = `${friend.name} is typing...`;
+            return Math.random() * 1000 + 500;
+        }
+
+        function hideTyping() {
+            typingDiv.style.display = 'none';
+        }
+
+        // Add incoming PHOTO message
+        function addPhotoMessage(friend, pictureFile) {
+            messageCount++;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg in';
+            
+            msgDiv.innerHTML = `
+                <div class="avatar">
+                    <img src="${friend.pic}" alt="${friend.name}">
+                </div>
+                <div>
+                    <div class="sender">${friend.name}</div>
+                    <div class="bubble">
+                        <div class="media">
+                            <img src="${pictureFile}" class="photo-img" alt="Photo">
+                        </div>
+                    </div>
+                    <div class="time">${getTime()}</div>
+                </div>
+            `;
+            
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            if (messageCount > 100) {
+                const firstMsg = messagesDiv.querySelector('.msg.in');
+                if (firstMsg) firstMsg.remove();
+            }
+        }
+
+        // Add incoming STICKER message
+        function addStickerMessage(friend, stickerFile) {
+            messageCount++;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg in';
+            
+            msgDiv.innerHTML = `
+                <div class="avatar">
+                    <img src="${friend.pic}" alt="${friend.name}">
+                </div>
+                <div>
+                    <div class="sender">${friend.name}</div>
+                    <div class="bubble">
+                        <div class="sticker-container">
+                            <img src="${stickerFile}" class="sticker-img" alt="Sticker">
+                        </div>
+                    </div>
+                    <div class="time">${getTime()}</div>
+                </div>
+            `;
+            
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            if (messageCount > 100) {
+                const firstMsg = messagesDiv.querySelector('.msg.in');
+                if (firstMsg) firstMsg.remove();
+            }
+        }
+
+        // Add incoming TEXT message
+        function addTextMessage(friend, text) {
+            messageCount++;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg in';
+            
+            msgDiv.innerHTML = `
+                <div class="avatar">
+                    <img src="${friend.pic}" alt="${friend.name}">
+                </div>
+                <div>
+                    <div class="sender">${friend.name}</div>
+                    <div class="bubble">${text}</div>
+                    <div class="time">${getTime()}</div>
+                </div>
+            `;
+            
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            if (messageCount > 100) {
+                const firstMsg = messagesDiv.querySelector('.msg.in');
+                if (firstMsg) firstMsg.remove();
+            }
+        }
+
+        // Auto messages with RATES: 50% images, 30% stickers, 20% text
+        function startAutoMessages() {
+            if (isPaused) return;
+            
+            clearInterval(autoMessageInterval);
+            
+            autoMessageInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                setTimeout(() => {
+                    const friend = FRIENDS[Math.floor(Math.random() * FRIENDS.length)];
+                    const text = CUSTOM_TEXTS[Math.floor(Math.random() * CUSTOM_TEXTS.length)];
+                    const messageType = Math.random();
+                    
+                    const typingTime = showTyping(friend);
+                    
+                    setTimeout(() => {
+                        hideTyping();
+                        
+                        // 50% IMAGES, 30% STICKERS, 20% TEXT
+                        if (messageType < 0.5) { // 50% images
+                            let pictureFile;
+                            if (!hasSentFirstPicture) {
+                                pictureFile = "picture1.jpg";
+                                hasSentFirstPicture = true;
+                            } else {
+                                pictureFile = PICTURES[Math.floor(Math.random() * PICTURES.length)];
+                            }
+                            addPhotoMessage(friend, pictureFile);
+                        } 
+                        else if (messageType < 0.8) { // 30% stickers
+                            const stickerFile = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+                            addStickerMessage(friend, stickerFile);
+                        } 
+                        else { // 20% text
+                            addTextMessage(friend, text);
+                        }
+                    }, typingTime);
+                }, Math.random() * 1500);
+                
+            }, 2000);
+        }
+
+        // Send FIRST PICTURE immediately
+        function sendFirstPicture() {
+            const friend = FRIENDS[0];
+            showTyping(friend);
+            
+            setTimeout(() => {
+                hideTyping();
+                addPhotoMessage(friend, "picture1.jpg");
+                hasSentFirstPicture = true;
+                
+                // Start normal flow
+                setTimeout(() => {
+                    startAutoMessages();
+                }, 2000);
+            }, 1500);
+        }
+
+        // Handle JOIN button click
+        joinBtn.addEventListener('click', function() {
+            if (userHasJoined) return;
+            
+            userHasJoined = true;
+            
+            // Update button
+            this.innerHTML = '<i class="fas fa-check"></i> JOINED';
+            this.classList.add('joined');
+            this.disabled = true;
+            
+            // Show joined message
+            joinedMessage.textContent = "You've joined LEAKS 18+ 🔞";
+            
+            // Simulate joining effects
+            setTimeout(() => {
+                addTextMessage(FRIENDS[5], "New member joined the group!");
+                
+                setTimeout(() => {
+                    addTextMessage(FRIENDS[6], "Welcome to LEAKS! 👋");
+                    
+                    setTimeout(() => {
+                        addTextMessage(FRIENDS[7], "Check the pinned messages for rules");
+                        
+                        // Add a welcome sticker
+                        setTimeout(() => {
+                            addStickerMessage(FRIENDS[8], STICKERS[0]);
+                        }, 1000);
+                    }, 800);
+                }, 800);
+            }, 500);
+            
+            // Update member count
+            setTimeout(() => {
+                document.querySelector('.group-name p').textContent = "932 members • 85 online";
+            }, 1000);
+        });
+
+        // Start everything
+        window.onload = () => {
+            document.querySelector('.group-name p').textContent = MEMBER_COUNT;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // Send FIRST PICTURE immediately
+            setTimeout(() => {
+                sendFirstPicture();
+            }, 300);
+            
+            // Update online count
+            setInterval(() => {
+                const online = Math.floor(Math.random() * 15) + 75;
+                const members = userHasJoined ? 932 : 931;
+                document.querySelector('.group-name p').textContent = `${members} members • ${online} online`;
+            }, 15000);
+            
+            // Pause/resume
+            window.addEventListener('blur', () => {
+                isPaused = true;
+                clearInterval(autoMessageInterval);
+            });
+            
+            window.addEventListener('focus', () => {
+                isPaused = false;
+                if (hasSentFirstPicture) {
+                    startAutoMessages();
+                }
+            });
+            
+            // Back button
+            document.querySelector('.back-btn').addEventListener('click', () => {
+                alert("This is just a demo. In real WhatsApp, this would go back to chats.");
+            });
+        };
+    </script>
+</body>
+</html>
